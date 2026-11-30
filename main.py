@@ -1,5 +1,6 @@
 from approximation import approx_sqrt, approx_power, approx_log, approx_trig
 from visualization import print_comparison, save_all_figures
+from time import sleep
 
 MENU = """
 1) √x
@@ -27,6 +28,7 @@ def ask(prompt, count=1):
 def main():
     print('초월수 근삿값 계산기  (√b는 r b 또는 √b로 입력)')
     while True:
+        sleep(2)
         print(MENU)
         choice = input('선택: ').strip()
         try:
