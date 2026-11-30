@@ -1,7 +1,7 @@
 def approx_sqrt(x, max_iter=200):
     """√x : 이분법. √x는 x와 1 사이에 있으므로 그 구간에서 시작한다."""
     if x < 0:
-        raise ValueError("음수의 제곱근은 구할 수 없습니다.")
+        raise ValueError('음수의 제곱근은 구할 수 없습니다.')
     if x == 0:
         return 0.0
     lo, hi = min(x, 1.0), max(x, 1.0)
@@ -21,7 +21,7 @@ def approx_power(a, x, bits=52):
     a^x = a^정수부 × a^(d1/2) × a^(d2/4) × ...
     a^(1/2), a^(1/4), ... 는 제곱근을 반복해서 구한다."""
     if a <= 0:
-        raise ValueError("밑은 양수여야 합니다.")
+        raise ValueError('밑은 양수여야 합니다.')
     if x < 0:
         return 1 / approx_power(a, -x, bits)
     result = 1.0
@@ -41,7 +41,7 @@ def approx_log(a, b, bits=52):
     """log_a(b) : y = a^f 이면 y² = a^(2f) 이므로
     y를 제곱할 때마다 f의 2진수 자릿수가 하나씩 나온다."""
     if a <= 0 or a == 1 or b <= 0:
-        raise ValueError("밑은 1이 아닌 양수, 진수는 양수여야 합니다.")
+        raise ValueError('밑은 1이 아닌 양수, 진수는 양수여야 합니다.')
     if a < 1:
         return -approx_log(1 / a, b, bits)
     k, y = 0, float(b)
@@ -76,33 +76,9 @@ def approx_trig(x, steps_per_unit=100_000, normalize=True):
     return s, c
 
 
-def interactive():
-    def num(text):
-        text = text.strip()
-        return approx_sqrt(float(text[1:])) if text[0] in "r√" else float(text)
-
-    menu = "\n1) √x   2) a^x   3) log_a(b)   4) sin x, cos x   0) 종료"
-    while True:
-        print(menu)
-        choice = input("선택: ").strip()
-        try:
-            if choice == "0":
-                break
-            elif choice == "1":
-                x = num(input("x: "))
-                print("√x ≈", approx_sqrt(x))
-            elif choice == "2":
-                a, x = map(num, input("a, x (√b는 r b): ").split(","))
-                print("a^x ≈", approx_power(a, x))
-            elif choice == "3":
-                a, b = map(num, input("밑 a, 진수 b: ").split(","))
-                print("log_a(b) ≈", approx_log(a, b))
-            elif choice == "4":
-                s, c = approx_trig(num(input("x (라디안): ")))
-                print("sin x ≈", s, "\ncos x ≈", c)
-        except (ValueError, IndexError) as e:
-            print("입력 오류:", e)
-
-
-if __name__ == "__main__":
-    interactive()
+if __name__ == '__main__':
+    s, c = approx_trig(1)
+    print('2^√2  ≈', approx_power(2, approx_sqrt(2)))
+    print('log₂3 ≈', approx_log(2, 3))
+    print('sin 1 ≈', s)
+    print('cos 1 ≈', c)
