@@ -1,7 +1,3 @@
-"""
-시각화 및 검증 (정답 비교용으로만 math 모듈 사용)
-반복할수록 근삿값이 math 모듈 값(점선)으로 수렴하는 그래프를 그린다.
-"""
 import math
 from pathlib import Path
 
@@ -52,8 +48,8 @@ def plot_case(ax_val, ax_dig, title, f, true, short, long, log_x):
     """위: 근삿값이 math 값(점선)으로 다가가는 모습 + 확대 창
        아래: 끝까지 반복했을 때 맞은 자릿수"""
     xs, vals = list(short), [f(k) for k in short]
-    ax_val.axhline(true, color='crimson', ls='--', lw=1.2, label='math 모듈 값')
-    ax_val.plot(xs, vals, 'o-', ms=4, color='tab:blue', label='직접 계산한 근삿값')
+    ax_val.axhline(true, color='crimson', ls='--', lw=1.2, label='math 모듈로 계산한 값')
+    ax_val.plot(xs, vals, 'o-', ms=4, color='tab:blue', label='직접 근사한 값')
     ax_val.set(title=f'{title}   (math: {true:.10f})', xlabel='반복 횟수', ylabel='값')
 
     cut = len(xs) // 3
@@ -101,9 +97,9 @@ def make_figure(names, filename, show=False):
 
 
 def save_all_figures():
-    make_figure(['power', 'log', 'sin', 'cos'], 'all.png')
+    make_figure(['power', 'log', 'sin', 'cos'], 'all.svg')
     for name in CASES:
-        make_figure([name], f'{name}.png')
+        make_figure([name], f'{name}.svg')
     print('그래프 저장 완료:', FIG_DIR)
 
 
