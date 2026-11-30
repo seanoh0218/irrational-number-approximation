@@ -62,9 +62,10 @@ def approx_log(a, b, bits=52):
 
 
 def approx_trig(x, steps_per_unit=100_000, normalize=True):
-    """(sin x, cos x) : 점 (1, 0)에서 단위원을 따라 길이 x만큼,
+    """(sin x, cos x, tan x) : 점 (1, 0)에서 단위원을 따라 길이 x만큼,
     아주 작은 걸음 h로 접선 방향 (-y, x)를 따라 걷는다.
-    마지막에 원점까지의 거리로 나눠 원 위로 되돌린다(보정)."""
+    마지막에 원점까지의 거리로 나눠 원 위로 되돌린다(보정).
+    tan x = sin x / cos x 로 구한다."""
     n = max(1, round(abs(x) * steps_per_unit))
     h = x / n
     c, s = 1.0, 0.0
@@ -73,12 +74,13 @@ def approx_trig(x, steps_per_unit=100_000, normalize=True):
     if normalize:
         r = approx_sqrt(c * c + s * s)
         c, s = c / r, s / r
-    return s, c
+    return s, c, (s / c if c != 0 else float('inf'))
 
 
 if __name__ == '__main__':
-    s, c = approx_trig(1)
+    s, c, t = approx_trig(1)
     print('2^√2  ≈', approx_power(2, approx_sqrt(2)))
     print('log₂3 ≈', approx_log(2, 3))
     print('sin 1 ≈', s)
     print('cos 1 ≈', c)
+    print('tan 1 ≈', t)

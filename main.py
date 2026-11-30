@@ -6,7 +6,7 @@ MENU = """
 1) √x
 2) a^x
 3) log_a(b)
-4) sin x, cos x
+4) sin x, cos x, tan x
 5) 보고서용 결과표 출력
 6) 그래프 저장
 0) 종료"""
@@ -45,9 +45,10 @@ def main():
                 print('log_a(b) ≈', approx_log(a, b))
             elif choice == '4':
                 (x,) = ask('x (라디안): ')
-                s, c = approx_trig(x)
+                s, c, t = approx_trig(x)
                 print('sin x ≈', s)
                 print('cos x ≈', c)
+                print('tan x ≈', t)
             elif choice == '5':
                 print_comparison()
             elif choice == '6':

@@ -27,16 +27,19 @@ CASES = {
             range(1, 31), TRIG_STEPS, True),
     'cos': ('cos 1', lambda k: approx_trig(1, k)[1], math.cos(1),
             range(1, 31), TRIG_STEPS, True),
+    'tan': ('tan 1', lambda k: approx_trig(1, k)[2], math.tan(1),
+            range(1, 31), TRIG_STEPS, True),
 }
 
 
 def print_comparison():
-    s, c = approx_trig(1)
+    s, c, t = approx_trig(1)
     rows = [
         ('2^√2', approx_power(2, SQRT2), 2 ** math.sqrt(2)),
         ('log₂3', approx_log(2, 3), math.log2(3)),
         ('sin 1', s, math.sin(1)),
         ('cos 1', c, math.cos(1)),
+        ('tan 1', t, math.tan(1)),
     ]
     print(f'{"값":<7}{"직접 계산":>20}{"math 모듈":>20}{"오차":>10}')
     for name, mine, ref in rows:
@@ -97,7 +100,7 @@ def make_figure(names, filename, show=False):
 
 
 def save_all_figures():
-    make_figure(['power', 'log', 'sin', 'cos'], 'all.svg')
+    make_figure(['power', 'log', 'sin', 'cos', 'tan'], 'all.svg')
     for name in CASES:
         make_figure([name], f'{name}.svg')
     print('그래프 저장 완료:', FIG_DIR)
